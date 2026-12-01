@@ -1,0 +1,3 @@
+class Game {
+    // not sure how I'm going to use this yet...
+}

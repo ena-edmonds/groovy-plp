@@ -30,6 +30,7 @@ class Tile {
     // toString
     def toString() {
         if(visible) return "[" + getBombsNear() + "]";
+        if(flagged) return "[F]"
         return "[ ]";
     }
 }
