@@ -212,15 +212,13 @@ void main() {
     Game.start(diff)
     while(!Game.won()) {
         Game.showGame()
-        println("Do you want to click (C) or flag (F)? ")
+        println("Input a move in the format of an action click (C) or flag (F), followed by space-separated x y coordiantes: ")
         def choice = System.in.newReader().readLine()
-        choice = choice.toUpperCase().trim()
-        println("Where do you want to perform this action? Please input X, Y coordinates: ")
-        def coords = System.in.newReader().readLine().split(",?\\s*")
-        def x = coords[0] as Integer
-        def y = coords[coords.length-1] as Integer
-        if(choice.equals("C") || choice.equals("CLICK")) def t = Game.click(x, y)
-        else if(choice.equals("F") || choice.equals("FLAG")) Game.flag(x, y)
+        choice = choice.toUpperCase().trim().split(",?\\s*")
+        def x = choice[2] as Integer
+        def y = choice[choice.length-1] as Integer
+        if(choice[0].equals("C") || choice.equals("CLICK")) def t = Game.click(x, y)
+        else if(choice[0].equals("F") || choice.equals("FLAG")) Game.flag(x, y)
         else println("ERROR: Invalid move! Please retry")
     }
 }
