@@ -148,7 +148,15 @@ class Grid {
 
     def displayBoard() {
         println("========================================")
+        print("     ")
+        for(i in 0..getWidth()-1) {
+            if(i < 10) print(i + "  ")
+            else print(i + " ")
+        }
+        println("")
         for(j in 0..getHeight()-1) {
+            if(j < 10) print(j + " | ")
+            else print(j + "| ")
             for(i in 0..getWidth()-1) print(tiles[i][j])
             println("")
         }
@@ -198,7 +206,9 @@ class Game {
 
 void main() {
     println("Welcome to Minesweeper!")
-    Game.start(0)
+    println("Please input a difficulty 0-2: ")
+    def diff = System.in.newReader().readLine() as Integer
+    Game.start(diff)
     while(!Game.won()) {
         Game.showGame()
         println("Do you want to click (C) or flag (F)? ")
