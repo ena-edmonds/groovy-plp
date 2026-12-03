@@ -52,6 +52,10 @@ class Grid {
 
     public click(x, y) {
         Tile temp = getTile(x, y)
+        if(temp.isFlagged()) {
+            println("Tile is flagged, please unflag to click!")
+            break
+        }
         tiles[x][y].setVisible(true)
         if(temp.getBombsNear == 0) for(Tile t : getSurrounding(x, y)) click(t)
         return temp
@@ -72,7 +76,7 @@ class Grid {
             return
         }
         tiles[x][y].setFlagged(false)
-        if(tiles[x][y].isBomb()) incFound()
+        if(tiles[x][y].isBomb()) decFound()
     }
 
     public incFound() {bombs_found++}
@@ -80,11 +84,11 @@ class Grid {
     public cleared() {bombs_total == bombs_found}
 
     def toString() {
-        print("========================================")
+        println("========================================")
         for(j in getHeight()) {
-            for(i in getWidth()) print(tiles[i][j])
-            print("")
+            for(i in getWidth()) println(tiles[i][j])
+            println("")
         }
-        print("Total bombs on board: " + bombs_total)
+        println("Total bombs on board: " + bombs_total)
     }
 }
