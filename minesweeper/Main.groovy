@@ -44,6 +44,7 @@ class Grid {
     private bombs_total;
     private bombs_found;
     private false_flags;
+    private to_click;
 
     public Grid(int d) {
         switch(d) {
@@ -83,6 +84,7 @@ class Grid {
         }
         this.bombs_found = 0
         this.false_flags = 0
+        this.to_click = (width * height)-bombs_total
         setSurrounding()
     }
 
@@ -116,6 +118,7 @@ class Grid {
         }
         if(temp.isVisible()) return temp
         tiles[x][y].setVisible(true)
+        to_click--
         if(temp.getBombsNear() == 0) for(Tile t : getSurrounding(x, y) as Tile[]) {
             click(t.getCoordinates()[0], t.getCoordinates()[1])
         }
@@ -128,7 +131,7 @@ class Grid {
             return
         }
         tiles[x][y].setFlagged(true)
-        if(tiles[x][y].isBomb()) incFound()
+        if(tiles[x][y].isBomb()) bombs_found++
         else false_flags++
     }
 
@@ -138,13 +141,11 @@ class Grid {
             return
         }
         tiles[x][y].setFlagged(false)
-        if(tiles[x][y].isBomb()) decFound()
+        if(tiles[x][y].isBomb()) bombs_found--
         else false_flags--
     }
 
-    public incFound() {bombs_found++}
-    public decFound() {bombs_found--}
-    public cleared() {bombs_total == bombs_found && false_flags == 0}
+    public cleared() {bombs_total == bombs_found && false_flags == 0 && to_click == 0}
 
     def displayBoard() {
         println("========================================")
