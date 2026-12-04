@@ -9,6 +9,7 @@ class Game {
         active = true
     }
     static showGame() {game.displayBoard()}
+    static getGame() {return game}
     static getActive() {active}
     static won() {
         if(game.cleared()) {

@@ -54,6 +54,7 @@ class Grid {
     // getters
     public getHeight() {height}
     public getWidth() {width}
+    public getBombsTotal() {bombs_total}
     public Tile getTile(x, y) {return tiles[x][y]}
     
     // other methods
