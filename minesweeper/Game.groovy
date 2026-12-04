@@ -1,3 +1,5 @@
+package minesweeper
+
 class Game {
     static def game
     static def active
@@ -6,7 +8,7 @@ class Game {
         game = new Grid(d) 
         active = true
     }
-    static showGame() {println(game)}
+    static showGame() {game.displayBoard()}
     static getActive() {active}
     static won() {
         if(game.cleared()) {
@@ -21,6 +23,19 @@ class Game {
         active = false
         println("Clicked a bomb! Game over!")
     }
-    static click(x, y) {if(game.click(x, y).isBomb()) lost()}
-    static flag(x, y) {game.flag(x, y)}
+    static click(x, y) {
+        if(!game.inBounds(x, y)) {
+            println("Chosen coordinates are out of bounds! Please try again.")
+            return;
+        }
+        if(game.click(x, y).isFlagged()) return;
+        if(game.click(x, y).isBomb()) lost()
+    }
+    static flag(x, y) {
+        if(!game.inBounds(x, y)) {
+            println("Chosen coordinates are out of bounds! Please try again.")
+            return;
+        }
+        game.flag(x, y)
+    }
 }

@@ -1,3 +1,5 @@
+package minesweeper
+
 class Tile {
     private bomb;
     private visible;
@@ -6,8 +8,8 @@ class Tile {
     private x;
     private y;
 
-    public Tile(boolean b, int x, int y) {
-        this.bomb = b;
+    public Tile(int x, int y) {
+        this.bomb = false;
         this.visible = false;
         this.flagged = false;
         this.bombs_near = 0;
@@ -16,21 +18,23 @@ class Tile {
     }
 
     // getters
-    def isBomb() { bomb; }
-    def isVisible() { visible; }
-    def isFlagged() { flagged; }
-    def getBombsNear() { bombs_near; }
+    boolean isBomb() { bomb; }
+    boolean isVisible() { visible; }
+    boolean isFlagged() { flagged; }
+    int getBombsNear() { return bombs_near; }
     def getCoordinates() { return [x, y]; }
 
     // setters
+    def setBomb(boolean b) { bomb =  b; }
     def setVisible(boolean v) { visible = v; }
     def setFlagged(boolean f) { flagged = f; }
     def setBombsNear(int n) { bombs_near = n; }
 
     // toString
-    def toString() {
-        if(visible) return "[" + getBombsNear() + "]";
+    String toString() {
+        //if(bomb) return "[B]"
         if(flagged) return "[F]"
+        if(visible) return "[" + getBombsNear() + "]";
         return "[ ]";
     }
 }

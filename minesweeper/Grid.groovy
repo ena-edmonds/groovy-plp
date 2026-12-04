@@ -1,9 +1,13 @@
+package minesweeper
+
 class Grid {
     private tiles;
     private width;
     private height;
     private bombs_total;
     private bombs_found;
+    private false_flags;
+    private to_click;
 
     public Grid(int d) {
         switch(d) {
@@ -24,27 +28,46 @@ class Grid {
                 break;
         }
         this.tiles = new Tile[width][height]
+        for(i in 0..width-1) for(j in 0..height-1) tiles[i][j] = new Tile(i, j)
+        Random r = new Random()
+        for(i in 1..bombs_total) {
+            def chosen_x = []
+            def chosen_y = []
+
+            def rx = r.nextInt(width)
+            def ry = r.nextInt(height)
+
+            while(chosen_x.contains(rx)) rx = r.nextInt(width)
+            while(chosen_y.contains(ry)) ry = r.nextInt(height)
+
+            chosen_x.add(rx)
+            chosen_y.add(ry)
+
+            tiles[rx][ry].setBomb(true)
+        }
         this.bombs_found = 0
+        this.false_flags = 0
+        this.to_click = (width * height)-bombs_total
         setSurrounding()
     }
 
     // getters
     public getHeight() {height}
     public getWidth() {width}
-    public getTile(x, y) {tiles[x][y]}
+    public Tile getTile(x, y) {return tiles[x][y]}
     
     // other methods
-    def inBounds(x, y) {return (x < 0 || x >= getWidth()) || (y < 0 || y >= getHeight())}
+    public inBounds(x, y) {return (x >= 0 && x < getWidth()) && (y >= 0 && y < getHeight())}
 
     public getSurrounding(x, y) {
         def nearby = []
-        for(i in x) for(j in y) if(inBounds(i, j)) nearby.add(getTile(i, j))
+        for(i in x-1..x+1) for(j in y-1..y+1) if(inBounds(i, j) && !(i==x && j==y)) nearby.add(getTile(i, j))
         return nearby
     }
 
     def setSurrounding() {
-        for(i in getWidth()) for(j in getHeight()) {
-            near = 0
+        for(i in 0..getWidth()-1) for(j in 0..getHeight()-1) {
+            def near = 0
             for(Tile t : getSurrounding(i, j)) if(t.isBomb()) near++
             tiles[i][j].setBombsNear(near)
         }
@@ -53,40 +76,52 @@ class Grid {
     public click(x, y) {
         Tile temp = getTile(x, y)
         if(temp.isFlagged()) {
-            println("Tile is flagged, please unflag to click!")
-            break
+            println("Tile is flagged! Cannot click until unflagged.")
+            return temp;
         }
+        if(temp.isVisible()) return temp
         tiles[x][y].setVisible(true)
-        if(temp.getBombsNear == 0) for(Tile t : getSurrounding(x, y)) click(t)
+        to_click--
+        if(temp.getBombsNear() == 0) for(Tile t : getSurrounding(x, y) as Tile[]) {
+            click(t.getCoordinates()[0], t.getCoordinates()[1])
+        }
         return temp
     }
 
     public flag(x, y) {
-        if(tiles[x][y].isFlagged) {
+        if(tiles[x][y].isFlagged()) {
             unflag(x, y)
             return
         }
         tiles[x][y].setFlagged(true)
-        if(tiles[x][y].isBomb()) incFound()
+        if(tiles[x][y].isBomb()) bombs_found++
+        else false_flags++
     }
 
     public unflag(x, y) {
-        if(!tiles[x][y].isFlagged) {
+        if(!tiles[x][y].isFlagged()) {
             flag(x, y)
             return
         }
         tiles[x][y].setFlagged(false)
-        if(tiles[x][y].isBomb()) decFound()
+        if(tiles[x][y].isBomb()) bombs_found--
+        else false_flags--
     }
 
-    public incFound() {bombs_found++}
-    public decFound() {bombs_found--}
-    public cleared() {bombs_total == bombs_found}
+    public cleared() {bombs_total == bombs_found && false_flags == 0 && to_click == 0}
 
-    def toString() {
+    def displayBoard() {
         println("========================================")
-        for(j in getHeight()) {
-            for(i in getWidth()) println(tiles[i][j])
+        print("     ")
+        for(i in 0..getWidth()-1) {
+            if(i < 10) print(i + "  ")
+            else print(i + " ")
+        }
+        println("")
+        for(j in 0..getHeight()-1) {
+            if(j < 10) print(j + " | ")
+            else print(j + "| ")
+            for(i in 0..getWidth()-1) print(tiles[i][j])
             println("")
         }
         println("Total bombs on board: " + bombs_total)
