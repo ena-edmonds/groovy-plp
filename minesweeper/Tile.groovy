@@ -1,35 +1,25 @@
 package minesweeper
 
 class Tile {
-    private bomb;
-    private visible;
-    private flagged;
-    private bombs_near;
-    private x;
-    private y;
+    boolean bomb
+    boolean visible
+    boolean flagged
+    int bombsNear
+    int x
+    int y
 
     // constructor
     public Tile(x, y) {
-        this.bomb = false;
-        this.visible = false;
-        this.flagged = false;
-        this.bombs_near = 0;
-        this.x = x;
-        this.y = y;
+        this.bomb = false
+        this.visible = false
+        this.flagged = false
+        this.bombsNear = 0
+        this.x = x
+        this.y = y
     }
 
-    // getters
-    def isBomb() { bomb }
-    def isVisible() { visible }
-    def isFlagged() { flagged }
-    def getBombsNear() { return bombs_near }
+    // single required getter, all others and their setters are implicit thanks to the Groovy compiler!
     def getCoordinates() { return [x, y] }
-
-    // setters
-    def setBomb(boolean b) { bomb = b }
-    def setVisible(boolean v) { visible = v }
-    def setFlagged(boolean f) { flagged = f }
-    def setBombsNear(int n) { bombs_near = n }
 
     // toString
     String toString() {

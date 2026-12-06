@@ -5,7 +5,7 @@ void main() {
     println("Welcome to Minesweeper!")
     println("Please input a difficulty 0-2: ")
     Game.start(System.in.newReader().readLine() as Integer)
-    while(!Game.won()) {
+    while(!Game.gameOver()) {
         Game.showGame()
         println("Input a move in the format of an action click (C) or flag (F), followed by space-separated x y coordiantes: ")
         def choice = System.in.newReader().readLine().toUpperCase().trim().split(",?\\s*")

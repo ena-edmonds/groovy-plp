@@ -1,13 +1,13 @@
 package minesweeper
 
 class Grid {
-    private tiles;
-    private width;
-    private height;
-    private bombs_total;
-    private bombs_found;
-    private false_flags;
-    private to_click;
+    private tiles
+    private width
+    private height
+    private bombs_total
+    private bombs_found
+    private false_flags
+    private to_click
 
     // constructor
     public Grid(int d) {
@@ -15,20 +15,20 @@ class Grid {
         // a switch case determines grid size and bomb total based on difficulty chosen
         switch(d) {
             case 1:
-                this.bombs_total = 40; // medium, 16x16 with 40 bombs
-                this.width = 16;
-                this.height = 16;
-                break;
+                this.bombs_total = 40 // medium, 16x16 with 40 bombs
+                this.width = 16
+                this.height = 16
+                break
             case 2:
-                this.bombs_total = 99; // hard, 30x16 with 99 bombs
-                this.width = 30;
-                this.height = 16;
-                break;
+                this.bombs_total = 99 // hard, 30x16 with 99 bombs
+                this.width = 30
+                this.height = 16
+                break
             default: // easy difficulty is also defaulted to if any other number is input
-                this.bombs_total = 10; // easy, 9x9 with 10 bombs
-                this.width = 9;
-                this.height = 9;
-                break;
+                this.bombs_total = 10 // easy, 9x9 with 10 bombs
+                this.width = 9
+                this.height = 9
+                break
         }
 
         // initialize the tile grid and populate it first with empty tiles, then randomly pick bombs_total tiles to make bombs

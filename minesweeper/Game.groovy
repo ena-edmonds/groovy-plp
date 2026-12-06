@@ -2,9 +2,13 @@ package minesweeper
 
 class Game {
     static game
+    static lost
 
     // constructor
-    static start(int d) { game = new Grid(d) }
+    static start(int d) {
+        game = new Grid(d)
+        lost = false
+    }
 
     // state getters
     static showGame() { game.displayBoard() }
@@ -16,7 +20,11 @@ class Game {
             return true
         } else return false
     }
-    static lost() { println("Clicked a bomb! Game over!") }
+    static lost() {
+        println("Clicked a bomb! Game over!")
+        lost = true
+    }
+    static gameOver() {lost || won()}
 
     // game interaction
     static click(x, y) {
