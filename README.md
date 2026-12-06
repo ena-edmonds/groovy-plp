@@ -150,8 +150,7 @@ class Circle {
     Circle() {}
 }
 
-def c = new Circle()
-c.setRadius(12) // setRadius is implicitly created by the Groovy compiler!
+def c = new Circle(radius: 12) // setRadius is implicitly created and then called after the constructor by the Groovy compiler!
 def rad = c.getRadius() // getRadius is also implicitly created by the Groovy compiler!
 ```
 
