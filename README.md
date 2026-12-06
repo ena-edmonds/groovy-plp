@@ -16,7 +16,7 @@ Since I prefer light-weight IDEs, I chose to instead use Groovy in VS Code, whic
 Comments in Groovy are written the same way that they are in Java, with `//` for single line and `/* */` for multiline.
 
 ```groovy
-println("Hello, world!"); // a simple hello world command, all in 1 line!
+println "Hello, world!" // a simple hello world command, all in 1 line!
 ```
 
 Writing a Groovy hello world is much closer to Python than it is Java, since there is a more simplified "println" method. No class definitions or Public Static Void Main are required because of Groovy's scripting-oriented nature, so you just need a single line, and don't forget the semi-colon!!
@@ -31,22 +31,22 @@ Groovy contains all data types included in Java, with some notable changes. In b
 
 In an attempt to be even closer to a 100% object-oriented language, Groovy almost entirely abandons primitives and will automatically convert *any* declarations of primitives to their Wrapper equivalent behind the scenes.
 ```groovy
-int x = 1;
-Integer y = 1;
-def z = 1;
+int x = 1
+Integer y = 1
+def z = 1
 
-double a = 2.0;
-def b = a + 1.0;
-def c = 2.0;
+double a = 2.0
+def b = a + 1.0
+def c = 2.0
 ```
 In the above code snippet, variables `x`, `y` and `z` are *all* of the type Integer, and `a`, `b` and `c` are all of type Double.
 
 This change also affects another Java primitive type conversion quirk known as widening. Widening is a process by which Java can automatically convert primitive types to other primitive types with larger memory capacity to make a line of code work. For example, addition of an `int` and a `double` will automatically widen the `int` to a `double` to match types.
 ```Java
 // example of Java widening
-int x = 1;
-double y = 2.0;
-System.out.println(x + y); // will output a double of value 3.0
+int x = 1
+double y = 2.0
+System.out.println(x + y) // will output a double of value 3.0
 ```
 Java prioritizes widening over boxing, but since all variables are automatically boxed, this hierarchy does not exist in Groovy code. In Groovy, the type for a primitive when multiple options exist is chosen based off of what fits, if you declare something too big for a given type, Groovy will automatically scale up, eventually landing at BigInteger or BigDecimal which both have more complex and accurate precision than `double` or `int`.
 
@@ -57,9 +57,9 @@ Booleans in Groovy are the exact same as in Java. `true` is True, and `false` is
 
 Groovy also uses the same logical operators as Java with identical functionality. `!` equals "NOT", `||` equals "OR", and `&&` equals "AND". Groovy also supports the ternary operator present in Java for writing more compact defitions. However, Groovy also supports an even further condensed form of the ternary operator called the "Elvis" operator.
 ```groovy
-petLastName = ownerLastName ? ownerLastName : "Unknown"; // a typical Java ternary argument, if the owner's name name is known, make the pet's last name that, otherwise choose "Unknown".
+petLastName = ownerLastName ? ownerLastName : "Unknown" // a typical Java ternary argument, if the owner's name name is known, make the pet's last name that, otherwise choose "Unknown".
 
-petLastName = ownerLastName ?: "Unkown"; // a groovy Elvis operator, which removes duplication in the conditional and the "true" assignment option, allows for slightly cleaner coding.
+petLastName = ownerLastName ?: "Unkown" // a groovy Elvis operator, which removes duplication in the conditional and the "true" assignment option, allows for slightly cleaner coding.
 ```
 
 # control structures
@@ -121,7 +121,7 @@ All subprograms are pass-by-value except for when complex Objects like ArrayList
 # classes and inheritance
 As an explicitly object-oriented language like Java, Groovy is designed with the intention of writing programs using OOP design principles. This means Groovy inherits much of the same conventions as Java. Classes should be named using capitalized camel case, and instance variables with regular camel case. One major difference from Java is that Groovy's implicit typing attributes and methods are assumed `public` unless specified otherwise, unlike Java where they are assumed package-private. This means things you want to kepe private must always have `private` in their definitions, and all other methods and variables can be created using the `def` keyword knowing they are automatically public.
 
-Groovy also inherits Java's typical convention for default methods, primary being `toString()` which is implicitly called when trying to print an object, and `equals()`, which is used for object comparison. These functions should be written the same way as they are in Java classes, and an explicit String return type must be specified for the `toString()` function as it is built into JVM that the expected output of that method must be a String.
+Groovy also inherits Java's typical convention for default methods, primary being `toString()` which is implicitly called when trying to print an object, and `equals()`, which is used for object comparison. These functions should be written the same way as they are in Java classes, and an explicit String return type must be specified for the `toString()` function as it is built into JVM that the expected output of that method must be a String. Groovy expands this list with a new, optional standard method called `asBoolean()`, which takes advantage of the "Groovy Truth", which refers to Groovy's ability to find a way to evaluate any variable or object to a boolean value. This process is typically automatic, where anything empty, null, void, or zero will become `false`, and anything else `true`, but `asBoolean()` provides a way to override this behavior with your own custom implementation for your classes.
 
 Inheritance rules work the same as they do in Java, a given class can extend one parent class, and can implement one interface class. Implementing an interface or abstract class means the implementing class must provide all abstract methods from the interface. Extending a class means a class becomes a child class of the parent, and can access methods and constructors for its parent via the `super` keyword.
 

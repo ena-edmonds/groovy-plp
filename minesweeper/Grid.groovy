@@ -60,17 +60,17 @@ class Grid {
         println("========================================")
         print("     ")
         for(i in 0..getWidth()-1) {
-            if(i < 10) print(i + "  ")
-            else print(i + " ")
+            if(i < 10) print("$i  ")
+            else print("$i ")
         }
         println("")
         for(j in 0..getHeight()-1) {
-            if(j < 10) print(j + " | ")
-            else print(j + "| ")
+            if(j < 10) print("$j | ")
+            else print("$j| ")
             for(i in 0..getWidth()-1) print(tiles[i][j])
             println("")
         }
-        println("Total bombs on board: " + bombs_total)
+        println("Total bombs on board: $bombs_total")
     }
 
     // interactors
@@ -110,8 +110,7 @@ class Grid {
         if(temp.isVisible()) return temp
         tiles[x][y].setVisible(true)
         to_click--
-        if(temp.getBombsNear() == 0) for(Tile t : getSurrounding(x, y) as Tile[]) {
-            click(t.getCoordinates()[0], t.getCoordinates()[1])}
+        if(temp.getBombsNear() == 0) for(Tile t : getSurrounding(x, y) as Tile[]) click(t.getCoordinates())
         return temp
     }
 

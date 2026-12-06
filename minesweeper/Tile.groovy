@@ -24,7 +24,7 @@ class Tile {
     // toString
     String toString() {
         if(flagged) return "[F]"
-        if(visible) return "[" + getBombsNear() + "]"
+        if(visible) return "[$bombsNear]"
         return "[ ]"
     }
 }
