@@ -16,12 +16,12 @@ hello, new line!
 """
 
 // booleans are secretely Booleans!
-def x = true
-def y = false
+x = true
+y = false
 
 // groovy gets crazy with arrays, because they're secretly ArrayLists, you can mix types!
 int[] nums = [1, 2, 3]
 def crazyArr = [true, "wow!", 2]
 
 // like Java, maps exist in Groovy, and can be declared with dynamic typing easily, and are secretly LinkedHashMaps, which maintain entry order
-def schoolColors = [simmons: "blue", harvard = "red"] // these school names are secretly strings!!
+def schoolColors = [simmons: "blue", harvard: "red"] // these school names are secretly strings!!

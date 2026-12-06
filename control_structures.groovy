@@ -3,10 +3,10 @@ def a = true
 def b = false
 def c = 0
 
-if (b and a) { // this statement will short circuit; b is false so the entire statement can only be false
-    c = a
+if (b && a) { // this statement will short circuit; b is false so the entire statement can only be false
+    println("c = a")
 } else {
-    c = b
+    println("c = b")
 }
 
 // switch cases are expanded and support more variable types
@@ -22,10 +22,11 @@ switch (x) {
     default:
         result = x
 }
+println(result)
 
 // for and while loops are also mostly unchanged
 def y = 0
-for (i in 0..9) {
+for (i in 0..9) { // python-like range-based for loop, this will start i = 0 and i++ until i == 9
     z = i
     while(z > 0) {
         y += z

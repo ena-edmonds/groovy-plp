@@ -1,1 +1,1 @@
-println("Hello, world!"); // example of a super simple hello world that runs, classes and PSVM aren't even required!
+println("Hello, world!") // example of a super simple hello world that runs, classes, PSVM, and semicolons aren't even required!
