@@ -33,7 +33,7 @@ class Game {
             return
         }
         if(game.click(x, y).isFlagged()) return
-        if(game.click(x, y).isBomb()) lost()
+        if(game.click(x, y)) lost()
     }
     
     static flag(x, y) {

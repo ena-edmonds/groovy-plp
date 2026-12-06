@@ -96,7 +96,7 @@ class Grid {
     private setSurrounding() {
         for(i in 0..getWidth()-1) for(j in 0..getHeight()-1) {
             def near = 0
-            for(Tile t : getSurrounding(i, j)) if(t.isBomb()) near++
+            for(Tile t : getSurrounding(i, j)) if(t) near++
             tiles[i][j].setBombsNear(near)
         }
     }
@@ -120,7 +120,7 @@ class Grid {
             return
         }
         tiles[x][y].setFlagged(true)
-        if(tiles[x][y].isBomb()) bombs_found++
+        if(tiles[x][y]) bombs_found++
         else false_flags++
     }
 
@@ -130,7 +130,7 @@ class Grid {
             return
         }
         tiles[x][y].setFlagged(false)
-        if(tiles[x][y].isBomb()) bombs_found--
+        if(tiles[x][y]) bombs_found--
         else false_flags--
     }
 }

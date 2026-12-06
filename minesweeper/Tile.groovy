@@ -21,10 +21,12 @@ class Tile {
     // single required getter, all others and their setters are implicit thanks to the Groovy compiler!
     def getCoordinates() { return [x, y] }
 
-    // toString
+    // default methods
     String toString() {
         if(flagged) return "[F]"
         if(visible) return "[$bombsNear]"
         return "[ ]"
     }
+
+    boolean asBoolean() { bomb }
 }
