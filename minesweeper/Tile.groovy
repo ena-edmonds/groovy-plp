@@ -8,7 +8,8 @@ class Tile {
     private x;
     private y;
 
-    public Tile(int x, int y) {
+    // constructor
+    public Tile(x, y) {
         this.bomb = false;
         this.visible = false;
         this.flagged = false;
@@ -18,23 +19,22 @@ class Tile {
     }
 
     // getters
-    boolean isBomb() { bomb; }
-    boolean isVisible() { visible; }
-    boolean isFlagged() { flagged; }
-    int getBombsNear() { return bombs_near; }
-    def getCoordinates() { return [x, y]; }
+    def isBomb() { bomb }
+    def isVisible() { visible }
+    def isFlagged() { flagged }
+    def getBombsNear() { return bombs_near }
+    def getCoordinates() { return [x, y] }
 
     // setters
-    def setBomb(boolean b) { bomb =  b; }
-    def setVisible(boolean v) { visible = v; }
-    def setFlagged(boolean f) { flagged = f; }
-    def setBombsNear(int n) { bombs_near = n; }
+    def setBomb(boolean b) { bomb = b }
+    def setVisible(boolean v) { visible = v }
+    def setFlagged(boolean f) { flagged = f }
+    def setBombsNear(int n) { bombs_near = n }
 
     // toString
     String toString() {
-        //if(bomb) return "[B]"
         if(flagged) return "[F]"
-        if(visible) return "[" + getBombsNear() + "]";
-        return "[ ]";
+        if(visible) return "[" + getBombsNear() + "]"
+        return "[ ]"
     }
 }
