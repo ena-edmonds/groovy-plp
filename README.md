@@ -6,7 +6,7 @@ Apache Groovy (or more colloquially, Groovy) was created by James Strachan in th
 
 Being capable of functioning as both a scripting language and a compiled language which is fully interoperable with regular Java, Groovy has several major use cases. Because of its dynamic typing, Groovy has become popular for writing unit tests for Java, since they can be much simpler without having to specify tests for all variable types. Groovy is also popular for use in automation and scripting within the Java world, where its interoperability with Java allows for compatible scripts and quick automations.
 
-Groovy is well-documented on its website https://groovy-lang.org/.
+Groovy is well-documented on its website https://groovy-lang.org/
 
 # getting started
 Groovy is generally recommended to be used in the [IntelliJ IDE](https://www.jetbrains.com/idea/) by JetBrains, since it carries out of the box support for Java and Groovy and can compile and run both languages. Installation using this method is simple and no extra steps are required to get Groovy working once IntelliJ is installed.
