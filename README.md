@@ -127,4 +127,34 @@ Inheritance rules work the same as they do in Java, a given class can extend one
 
 One major difference in Groovy's inheritance rules compared to Java is that overloaded methods (meaning multiple methods exist with the same name and/or inputs) is resolved at runtime instead of compile time. Being implicitly typed, Groovy doesn't know a variable's true type until the code is actually running, and so will dynamically choose the most appropriate option from the overloaded methods once it reaches a function call. This behavior can be overridden by adding `@CompileStatic` above a method, which will force Groovy to choose which overloaded method to use at compile time in typical Java style.
 
+Another fun OOP Groovy feature is that standard attribute getters and setters can be made implicit as desired! If the Groovy compiler detects a properly formatted class attribute it will automatically create accurately named getters and setters. This can be overridden by defining your own getters and setters, but is a handy feature when you want it.
+
+The below code snippets function identically when compiled.
+
+```Java
+class Circle {
+    private int radius;
+    public Circle() {}
+    public int getRadius() { return radius; }
+    public void setRadius(int r) { this.radius = r; }
+}
+
+Circle c = new Circle()
+c.setRadius(12)
+int rad = c.getRadius()
+```
+
+```groovy
+class Circle {
+    int radius
+    Circle() {}
+}
+
+def c = new Circle()
+c.setRadius(12) // setRadius is implicitly created by the Groovy compiler!
+def rad = c.getRadius() // getRadius is also implicitly created by the Groovy compiler!
+```
+
+
+
 Examples of Object-based programming in Groovy can be viewed in the accompanying `objects.groovy` file. Happy coding!
