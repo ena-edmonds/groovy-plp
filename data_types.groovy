@@ -1,7 +1,7 @@
 // all of the below variables are Integer!
-int a = 1;
-Integer b = 2;
-def c = 3;
+int a = 1
+Integer b = 2
+def c = 3
 
 // decimal numbers will automatically chose to be either Double of BigDecimal depending on size, unless another type is explicitly declared
 def x = 1.0 // Double
