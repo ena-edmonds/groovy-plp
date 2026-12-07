@@ -12,9 +12,10 @@ def mult3(a, b) { a * b } // this will return the product of a and b because gro
 
 
 // the below recursive method returns the nth number in the fibonacci sequence
+
 def fib(n) {
-    if (n < 2) return n;
-    return (fib(n-1) + fib(n-2));
+    if (n < 2) return n
+    (fib(n-1) + fib(n-2))
 }
 
 

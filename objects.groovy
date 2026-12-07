@@ -1,6 +1,6 @@
 class Person { // a basic person class
-    private age
-    private name
+    int age
+    String name
 
     Person(a, n) { // most object-related code in Groovy is extremely similar to Java
         this.age = a
@@ -8,27 +8,24 @@ class Person { // a basic person class
     }
 
     def getAge() {age} // taking advantage of Groovy's implicit returns and implicit typing to write a very short method
-    def getName() {name}
-
-    def setName(n) {this.name = n} // a basic setter function
 
     String toString() {
-        name + " is " + age + " years old"
+        "$name is $age years old"
     }
 }
 
 class Student extends Person {
-    private student_id
+    private studentId
 
     Student(a, n, i) {
         super(a, n) // just like in Java, classes can be children of others, and the super keyword jumps to the parent
-        this.student_id = i
+        this.studentId = i
     }
 
-    def getStudentId() {student_id}
+    def getStudentId() {studentId}
 
     String toString() {
-        super.toString() + ", their student ID number is " + student_id
+        super.toString() + ", their student ID number is $studentId"
     }
 }
 
