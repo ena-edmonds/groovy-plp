@@ -4,6 +4,7 @@ class Grid {
     private tiles
     private width
     private height
+
     private bombs_total
     private bombs_found
     private false_flags
@@ -56,44 +57,44 @@ class Grid {
         return nearby
     }
 
-    def displayBoard() {
+    def show() {
         println("========================================")
-        print("     ")
-        for(i in 0..getWidth()-1) {
+        print("    ")
+        for(i in 1..getWidth()) { // column numbers
             if(i < 10) print("$i  ")
             else print("$i ")
         }
         println("")
-        for(j in 0..getHeight()-1) {
-            if(j < 10) print("$j | ")
-            else print("$j| ")
-            for(i in 0..getWidth()-1) print(tiles[i][j])
+        for(j in 1..getHeight()) { // row numbers + the actual tiles
+            if(j < 10) print("$j  ")
+            else print("$j ")
+            for(i in 1..getWidth()) print(tiles[i-1][j-1])
             println("")
         }
         println("Total bombs on board: $bombs_total")
     }
 
     // interactors
-    private setBombs() {
+    private setBombs() { // randomly place the bombs around the grid
         Random r = new Random()
         for(i in 1..bombs_total) {
-            def chosen_x = []
-            def chosen_y = []
+            def chosenX = []
+            def chosenY = []
 
             def rx = r.nextInt(width)
             def ry = r.nextInt(height)
 
-            while(chosen_x.contains(rx)) rx = r.nextInt(width)
-            while(chosen_y.contains(ry)) ry = r.nextInt(height)
+            while(chosenX.contains(rx)) rx = r.nextInt(width)
+            while(chosenY.contains(ry)) ry = r.nextInt(height)
 
-            chosen_x.add(rx)
-            chosen_y.add(ry)
+            chosenX.add(rx)
+            chosenY.add(ry)
 
             tiles[rx][ry].setBomb(true)
         }
     }
 
-    private setSurrounding() {
+    private setSurrounding() { // set up the bombsNear value for every tile on the grid
         for(i in 0..getWidth()-1) for(j in 0..getHeight()-1) {
             def near = 0
             for(Tile t : getSurrounding(i, j)) if(t) near++
@@ -101,20 +102,15 @@ class Grid {
         }
     }
 
-    def click(x, y) {
-        Tile temp = getTile(x, y)
-        if(temp.isFlagged()) {
-            println("Tile is flagged! Cannot click until unflagged.")
-            return temp
-        }
-        if(temp.isVisible()) return temp
+    def click(x, y) {  // returns true if a bomb is clicked, false otherwise
+        if(!inBounds(x, y) || tiles[x][y].isVisible()) return false
         tiles[x][y].setVisible(true)
         to_click--
-        if(temp.getBombsNear() == 0) for(Tile t : getSurrounding(x, y) as Tile[]) click(t.getCoordinates())
-        return temp
+        if(!tiles[x][y].getBombsNear()) for(Tile t : getSurrounding(x, y) as Tile[]) click(t.getCoordinates())
+        return tiles[x][y].asBoolean()
     }
 
-    def flag(x, y) {
+    def flag(x, y) { // does not return, sets a tile to be flagged, or unflags it if already flagged
         if(tiles[x][y].isFlagged()) {
             unflag(x, y)
             return
@@ -124,11 +120,7 @@ class Grid {
         else false_flags++
     }
 
-    def unflag(x, y) {
-        if(!tiles[x][y].isFlagged()) {
-            flag(x, y)
-            return
-        }
+    def unflag(x, y) { // if attempting to flag an already flagged tile, unflag it
         tiles[x][y].setFlagged(false)
         if(tiles[x][y]) bombs_found--
         else false_flags--
