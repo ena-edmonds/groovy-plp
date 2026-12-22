@@ -23,8 +23,10 @@ class Gui {
                 game.width.times { col -> 
                     def tile = game.getTile(col, row)
                     def button = buttons[row][col]
+
                     button.text = tile.toString().equals("0") ? "" : tile.toString() // display whatever information you'd see on the CLI mode on the button representing the tile
                     button.background = tile.visible ? Color.LIGHT_GRAY : Color.WHITE // darken slightly if clicked to make number more visible
+                    
                     switch(tile.toString()) {
                         case ["1"]: button.setForeground(Color.BLUE); break
                         case ["2"]: button.setForeground(Color.GREEN); break
@@ -51,6 +53,7 @@ class Gui {
                     def tile = new JButton()
                     tile.preferredSize = new Dimension(30, 30)
                     tile.margin = new Insets(0, 0, 0, 0)
+
                     tile.addMouseListener(new MouseAdapter() {
                         void mousePressed(MouseEvent e) {
                             if(SwingUtilities.isLeftMouseButton(e)) {
@@ -62,7 +65,7 @@ class Gui {
                     })
                     rowButtons.add(tile)
                     tilePanel.add(tile)
-                }
+                }   
                 buttons.add(rowButtons)
             }
             redraw()
