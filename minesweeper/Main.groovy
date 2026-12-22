@@ -1,7 +1,14 @@
 import minesweeper.*
 
-// CLI MODE
 void main() {
+    println("Welcome to Minesweeper!")
+    println("Please input 0 for GUI mode, or anything else for CLI mode: ")
+    if(System.in.newReader().readLine().equals("0")) Gui.start()
+    else cliMode()
+}
+
+// CLI MODE
+void cliMode() {
     def lost = false
 
     println("Welcome to Minesweeper!")
@@ -25,9 +32,3 @@ void main() {
     if(lost) println("Game Over! Clicked a bomb!")
     else println("All bombs cleared! You won!")
 }
-
-// GUI MODE
-// void main() {
-//     def g = Gui()
-//     g.startGui()
-// }

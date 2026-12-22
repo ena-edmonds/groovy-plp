@@ -23,9 +23,9 @@ class Tile {
 
     // default methods
     String toString() {
-        if(flagged) return "[F]"
-        if(visible) return "[$bombsNear]"
-        return "[ ]"
+        if(flagged) return "F"
+        if(visible) return "$bombsNear"
+        return " "
     }
 
     boolean asBoolean() { bomb }

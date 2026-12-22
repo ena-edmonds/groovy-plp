@@ -2,13 +2,12 @@ package minesweeper
 
 class Grid {
     private tiles
-    private width
-    private height
-
-    private bombs_total
-    private bombs_found
-    private false_flags
-    private to_click
+    int width
+    int height
+    int bombsTotal
+    int bombsFound
+    int falseFlags
+    int toClick
 
     // constructor
     public Grid(int d) {
@@ -16,40 +15,38 @@ class Grid {
         // a switch case determines grid size and bomb total based on difficulty chosen
         switch(d) {
             case 1:
-                this.bombs_total = 40 // medium, 16x16 with 40 bombs
+                this.bombsTotal = 40 // medium, 16x16 with 40 bombs
                 this.width = 16
                 this.height = 16
                 break
             case 2:
-                this.bombs_total = 99 // hard, 30x16 with 99 bombs
+                this.bombsTotal = 99 // hard, 30x16 with 99 bombs
                 this.width = 30
                 this.height = 16
                 break
             default: // easy difficulty is also defaulted to if any other number is input
-                this.bombs_total = 10 // easy, 9x9 with 10 bombs
+                this.bombsTotal = 10 // easy, 9x9 with 10 bombs
                 this.width = 9
                 this.height = 9
                 break
         }
 
-        // initialize the tile grid and populate it first with empty tiles, then randomly pick bombs_total tiles to make bombs
+        // initialize the tile grid and populate it first with empty tiles, then randomly picks bombsTotal tiles to make bombs
         this.tiles = new Tile[width][height]
         for(i in 0..width-1) for(j in 0..height-1) tiles[i][j] = new Tile(i, j)
         setBombs()
 
-        this.bombs_found = 0
-        this.false_flags = 0
-        this.to_click = (width * height)-bombs_total // tiles left to click, a game is not won until all bombs are flagged AND all non-bomb tiles have been revealed
+        this.bombsFound = 0
+        this.falseFlags = 0
+        this.toClick = (width * height) - bombsTotal // tiles left to click, a game is not won until all bombs are flagged AND all non-bomb tiles have been revealed
         setSurrounding() // populate all tiles with information about how many bombs are nearby now that they've been placed
     }
 
-    // getters and getter-like methods
-    public getHeight() {height}
-    public getWidth() {width}
+    // getters and checkers
     public Tile getTile(x, y) {return tiles[x][y]}
 
     public inBounds(x, y) {return (x >= 0 && x < getWidth()) && (y >= 0 && y < getHeight())}
-    public cleared() {bombs_total == bombs_found && false_flags == 0 && to_click == 0}
+    public cleared() {bombsTotal == bombsFound && falseFlags == 0 && toClick == 0}
 
     public getSurrounding(x, y) {
         def nearby = []
@@ -68,16 +65,16 @@ class Grid {
         for(j in 1..getHeight()) { // row numbers + the actual tiles
             if(j < 10) print("$j  ")
             else print("$j ")
-            for(i in 1..getWidth()) print(tiles[i-1][j-1])
+            for(i in 1..getWidth()) print("["+tiles[i-1][j-1]+"]")
             println("")
         }
-        println("Total bombs on board: $bombs_total")
+        println("Total bombs on board: $bombsTotal")
     }
 
     // interactors
     private setBombs() { // randomly place the bombs around the grid
         Random r = new Random()
-        for(i in 1..bombs_total) {
+        for(i in 1..bombsTotal) {
             def chosenX = []
             def chosenY = []
 
@@ -104,25 +101,27 @@ class Grid {
 
     def click(x, y) {  // returns true if a bomb is clicked, false otherwise
         if(!inBounds(x, y) || tiles[x][y].isVisible()) return false
+        if(tiles[x][y].getFlagged()) return false
         tiles[x][y].setVisible(true)
-        to_click--
+        toClick--
         if(!tiles[x][y].getBombsNear()) for(Tile t : getSurrounding(x, y) as Tile[]) click(t.getCoordinates())
         return tiles[x][y].asBoolean()
     }
 
     def flag(x, y) { // does not return, sets a tile to be flagged, or unflags it if already flagged
-        if(tiles[x][y].isFlagged()) {
+        if(tiles[x][y].getVisible()) return
+        if(tiles[x][y].getFlagged()) {
             unflag(x, y)
             return
         }
         tiles[x][y].setFlagged(true)
-        if(tiles[x][y]) bombs_found++
-        else false_flags++
+        if(tiles[x][y]) bombsFound++
+        else falseFlags++
     }
 
     def unflag(x, y) { // if attempting to flag an already flagged tile, unflag it
         tiles[x][y].setFlagged(false)
-        if(tiles[x][y]) bombs_found--
-        else false_flags--
+        if(tiles[x][y]) bombsFound--
+        else falseFlags--
     }
 }
